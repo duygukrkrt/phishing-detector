@@ -3,8 +3,10 @@ from urllib.parse import urlsplit #url yi parçalar
 SUPHELI_KELIMELER = ["login", "verify", "secure", "account", "update", "bank"] # adrete geçme ihtiamli olan kelimeler
 
 def ip_mi(url): # url yi alır ve ip adresi olup olmadığını kontrol eder
-    host = urlsplit(url).hostname # url yi parçalar ve site kısmını alır
+    if "://" not in url: # http:// yazılmamışsa site kısmı bulunamaz, başına // eklenir
+        url = "//" + url
     try: # denemme 
+        host = urlsplit(url).hostname # url yi parçalar ve site kısmını alır
         ipaddress.ip_address(host) # ip adrs değilse hata verir
         return 1 # hata çımadıysa ip dir
     except ValueError: # hata cıkarsa ip adresi değildir
@@ -27,7 +29,9 @@ def ozellik_cikar(url): # url yi alır ve özelliklerini çıkarır
         "ip_mi": ip_mi(url),
         "supheli_kelime": supheli_kelime_sayisi(url),
     }
-print(ozellik_cikar("http://banka-giris-guvenli.example.com"))
-print(ozellik_cikar("http://giris.banka.example.com/a@b"))
-print(ozellik_cikar("http://192.168.1.5/login"))
-print(ozellik_cikar("http://secure-login.example.com/verify"))
+
+if __name__ == "__main__": # sadece dosya doğrudan çalıştırılınca örnekleri yazdırır
+    print(ozellik_cikar("http://banka-giris-guvenli.example.com"))
+    print(ozellik_cikar("http://giris.banka.example.com/a@b"))
+    print(ozellik_cikar("http://192.168.1.5/login"))
+    print(ozellik_cikar("http://secure-login.example.com/verify"))
